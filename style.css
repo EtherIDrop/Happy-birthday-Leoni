@@ -1,0 +1,267 @@
+html,
+body{
+    width:100%;
+    height:100%;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#090909;
+
+    color:white;
+
+    overflow-x:hidden;
+    font-optical-sizing: auto;
+    font-style: normal;
+
+}
+
+
+
+#startButton{
+    animation:breathe 5s ease-in-out infinite;
+    font-size:4rem;
+    font-family:"EB Garamond", serif;
+
+    cursor:pointer;
+
+}
+
+
+
+
+
+#viewer{
+
+    width:100%;
+
+    height:100vh;
+
+    background:#0d0d0d;
+
+}
+
+#viewport{
+
+    position:relative;
+
+    width:100%;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    background:#070707;
+
+}
+#intro{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:20;
+
+    transition:opacity 2s ease;
+
+}
+#movie{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:10;
+
+    opacity:0;
+
+    transition:opacity 2s ease;
+
+}
+video{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+#fog{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:5;
+
+    transition:opacity 3s ease;
+
+}
+#overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:30;
+
+}
+#scrollArrow{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:45px;
+
+    transform:translateX(-50%);
+
+    font-size:3.5rem;
+
+    color:rgba(255,255,255,.9);
+
+    text-shadow:
+    0 0 8px rgba(255,255,255,.15);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+    cursor:pointer;
+
+    transition:opacity 1.5s ease;
+
+}
+#scrollArrow.visible{
+
+    visibility:visible;
+
+    pointer-events:auto;
+
+    animation:
+        fadeInArrow 2s ease forwards,
+        arrowFloat 2.8s ease-in-out infinite 2s;
+
+}
+
+@keyframes arrowFloat{
+
+    0%{
+
+        transform:
+        translateX(-50%)
+        translateY(0);
+
+        opacity:.45;
+
+    }
+
+    50%{
+
+        transform:
+        translateX(-50%)
+        translateY(12px);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+        translateX(-50%)
+        translateY(0);
+
+        opacity:.45;
+
+    }
+
+}
+@keyframes fadeInArrow{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+#modelSection{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+    to bottom,
+    #090909,
+    #101010 180px
+);
+
+}
+#bottomFade{
+
+    position:absolute;
+
+    left:0;
+
+    right:0;
+
+    bottom:0;
+
+    height:220px;
+
+    background:linear-gradient(
+        to bottom,
+        rgba(0,0,0,0),
+        rgba(7,7,7,.25),
+        rgba(7,7,7,.65),
+        #101010
+    );
+
+    pointer-events:none;
+
+}
+html{
+
+    scrollbar-width:none;
+
+}
+body::-webkit-scrollbar{
+
+    display:none;
+
+}
+body{
+
+    -ms-overflow-style:none;
+
+}
+

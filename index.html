@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..800&display=swap" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday, Leoni</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    
+
+    <div id="viewport">
+        
+
+        <div id="fog">
+
+        </div>
+
+        <section id="intro">
+
+            <h1 id="startButton">
+
+                Хочешь услышать сказку?
+
+            </h1>
+
+        </section>
+
+        <section id="movie">
+
+            <video
+                id="storyVideo"
+                preload="auto"
+                playsinline>
+
+                <source
+                    src="Assets/video/Cartoon.mp4"
+                    type="video/mp4">
+
+            </video>
+
+        </section>
+
+        <div id="overlay">
+
+            <div id="bottomFade"></div>
+            <div id="scrollArrow">
+
+                ↓
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    <audio id="storyAudio" preload="auto">
+    <source src="Assets/audio/Voice and music.mp3" type="audio/mpeg">
+</audio>
+
+   <section id="modelSection">
+
+    <div id="viewer"></div>
+
+</section>
+<script src="three.min.js"></script>
+<script src="Scripts/vanta.fog.min.js"></script>
+<script>
+VANTA.FOG({
+  el: "#fog",
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  highlightColor: 0x0,
+  midtoneColor: 0x252525,
+  lowlightColor: 0x54337d,
+  baseColor: 0x0,
+  blurFactor: 0.59,
+  zoom: 0.80
+})
+</script>
+
+<script type="module" src="Scripts/main.js"></script>
+</body>
+</html>
